@@ -182,7 +182,7 @@ export const App: React.FC = () => {
       {/* APP SHELL: 100% Responsive (320px–440px) & Centered Mobile Mockup */}
       <div
         id="app-shell"
-        className="app-shell relative mx-auto overflow-x-hidden"
+        className="app-shell relative mx-auto"
       >
         {/* Subtle Mobile Mockup Top Dynamic Island Pill (shown on >= 480px) */}
         <div

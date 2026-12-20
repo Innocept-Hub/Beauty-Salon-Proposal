@@ -115,6 +115,7 @@
     min-height: 100dvh;
     background-color: var(--color-app-bg);
     color: var(--color-ink);
+    overflow-x: clip;
   }
 
   .app-bottom-nav {
@@ -126,7 +127,13 @@
   }
 
   .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
     background-color: var(--color-app-bg);
+    border-bottom: 1px solid var(--color-border-light);
+    box-shadow: var(--shadow-header);
+    padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
   }
 
   @media (min-width: 480px) {

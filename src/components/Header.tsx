@@ -21,7 +21,7 @@ export const Header: React.FC<HeaderProps> = ({
   const activeIndex = TAB_ORDER.indexOf(currentTab);
 
   return (
-    <header className="app-header sticky top-0 z-30 border-b border-pitch/15 bg-sand px-3.5 min-[375px]:px-4 py-3">
+    <header className="app-header sticky top-0 z-30 bg-sand px-3.5 min-[375px]:px-4 pb-3">
       <div className="flex items-center justify-between gap-2">
         {/* Brand Identity / Current Screen with Custom ASH Logo */}
         <button
