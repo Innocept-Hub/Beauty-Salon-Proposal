@@ -28,6 +28,56 @@ const PlusConnector: React.FC = () => (
   </div>
 );
 
+const HeroInterconnect: React.FC = () => (
+  <div className="hero-connector" aria-hidden="true">
+    <span className="hero-connector-badge">
+      <svg
+        className="h-3 w-3"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M8 7l4-4 4 4" />
+        <path d="M16 17l-4 4-4-4" />
+        <path d="M12 3v18" />
+      </svg>
+    </span>
+  </div>
+);
+
+const HERO_PLATFORMS: Array<{
+  num: string;
+  title: string;
+  tag: string;
+  tab: TabId;
+  icon: 'globe' | 'monitor' | 'phoneCrown';
+}> = [
+  {
+    num: '01',
+    title: 'Branded Website & Mobile App',
+    tag: 'Frontend',
+    tab: 'frontend',
+    icon: 'globe',
+  },
+  {
+    num: '02',
+    title: 'Salon Management System',
+    tag: 'Backend',
+    tab: 'backend',
+    icon: 'monitor',
+  },
+  {
+    num: '03',
+    title: 'Owner-only Dashboard Remote App',
+    tag: 'Owner App',
+    tab: 'owner',
+    icon: 'phoneCrown',
+  },
+];
+
 export const OverviewPanel: React.FC<OverviewPanelProps> = ({ onNavigate }) => {
   return (
     <section id="panel-overview" className="panel-active space-y-5">
@@ -36,18 +86,45 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({ onNavigate }) => {
         <div className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full border border-sand/12" />
 
         <div className="relative z-10">
-          <h2 className="text-[clamp(1.3rem,5.6vw,1.7rem)] font-bold leading-[1.24] text-sand">
-            COMPLETE DIGITAL SOLUTIONS
+          <h2 className="text-[clamp(1.35rem,5.8vw,1.72rem)] font-bold leading-[1.2] text-sand">
+            COMPLETE
+            <br />
+            DIGITAL SOLUTIONS
           </h2>
 
-          <p className="mt-3 text-[16.5px] leading-relaxed text-sand/90">
-            The proposed solution consists of{' '}
-            <strong className="font-bold text-sand">
-              three interconnected platforms
-            </strong>{' '}
-            — built exclusively for your salon so every booking, staff member,
-            branch, and client works together seamlessly.
-          </p>
+          {/* 3 Interconnected Platform Cards inside Hero */}
+          <div className="mt-4 flex flex-col">
+            {HERO_PLATFORMS.map((platform, idx) => (
+              <React.Fragment key={platform.tab}>
+                <button
+                  type="button"
+                  onClick={() => onNavigate(platform.tab)}
+                  className="hero-node-card group flex w-full items-center gap-3 px-3.5 py-3 text-left active:scale-[0.99]"
+                >
+                  <span className="hero-node-icon flex h-9 w-9 shrink-0 items-center justify-center">
+                    <Icon name={platform.icon} className="h-[18px] w-[18px]" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-1.5">
+                      <span className="num-token text-[10px] font-bold text-sand/75">
+                        {platform.num}
+                      </span>
+                      <span className="hero-node-tag title-token inline-flex items-center px-1.5 pt-[3px] pb-[2px] text-[9px] font-bold leading-none">
+                        {platform.tag}
+                      </span>
+                    </span>
+                    <span className="mt-1 block text-[13.5px] min-[375px]:text-[14.5px] font-bold leading-snug text-sand">
+                      {platform.title}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-sm font-semibold text-sand/80 transition-transform group-hover:translate-x-0.5">
+                    →
+                  </span>
+                </button>
+                {idx < HERO_PLATFORMS.length - 1 && <HeroInterconnect />}
+              </React.Fragment>
+            ))}
+          </div>
 
           {/* At-a-glance Ecosystem Metrics (Elevated Architectural Tiles) */}
           <div className="mt-5 grid grid-cols-3 gap-2.5 border-t border-sand/15 pt-4 text-center">

@@ -105,6 +105,83 @@
     box-shadow: var(--shadow-hero-tile);
   }
 
+  /* Interconnected Ecosystem Platform Node Card inside Dark Hero */
+  .hero-node-card {
+    border-radius: var(--radius-tile);
+    background: linear-gradient(
+      180deg,
+      rgba(238, 230, 219, 0.13) 0%,
+      rgba(238, 230, 219, 0.04) 100%
+    );
+    border: 1px solid rgba(238, 230, 219, 0.22);
+    border-top-color: rgba(238, 230, 219, 0.42);
+    box-shadow: var(--shadow-hero-tile);
+    transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+  }
+
+  .hero-node-card:hover {
+    border-color: rgba(238, 230, 219, 0.55);
+    background: linear-gradient(
+      180deg,
+      rgba(238, 230, 219, 0.18) 0%,
+      rgba(238, 230, 219, 0.07) 100%
+    );
+  }
+
+  .hero-node-icon {
+    border-radius: var(--radius-btn);
+    background: rgba(238, 230, 219, 0.12);
+    border: 1px solid rgba(238, 230, 219, 0.28);
+    color: var(--color-on-dark);
+  }
+
+  .hero-node-tag {
+    border-radius: 4px;
+    background: rgba(238, 230, 219, 0.14);
+    border: 1px solid rgba(238, 230, 219, 0.26);
+    color: var(--color-on-dark);
+  }
+
+  /* Vertical Interconnect Spine & Sync Node bridging the 3 Hero Platform Cards */
+  .hero-connector {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+  }
+
+  .hero-connector::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    left: 50%;
+    width: 1.5px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      180deg,
+      rgba(238, 230, 219, 0.55) 0%,
+      rgba(238, 230, 219, 0.85) 50%,
+      rgba(238, 230, 219, 0.55) 100%
+    );
+  }
+
+  .hero-connector-badge {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background-color: var(--color-surface-dark);
+    border: 1px solid rgba(238, 230, 219, 0.52);
+    color: var(--color-on-dark);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.85);
+  }
+
   /* =========================================================================
      MOBILE-FIRST APP SHELL & FRAMED DESKTOP MOCKUP
      100% Full-Bleed on Smartphones (320px–440px); Framed Mockup on >= 480px

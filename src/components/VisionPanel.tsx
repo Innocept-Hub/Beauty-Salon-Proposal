@@ -32,7 +32,7 @@ export const VisionPanel: React.FC<VisionPanelProps> = ({
         </div>
       </div>
 
-      {/* Complete Closing Text — Paragraph 1 (Verbatim) */}
+      {/* Closing Card 1: More Than Just Software */}
       <div className="rounded-3xl surface-light p-5 shadow-soft space-y-3">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl surface-dark text-sand">
@@ -43,31 +43,25 @@ export const VisionPanel: React.FC<VisionPanelProps> = ({
           </h3>
         </div>
         <p className="text-[16.5px] leading-relaxed text-pitch/85">
-          The objective is to provide your salon with more than just a website
-          or management software. It&apos;s about building a complete digital
-          ecosystem that makes your business easier to manage, more efficient to
-          operate and better connected with your customers. With everything
-          working together, you can spend less time on day-to-day administrative
-          tasks and more time focusing on growing your salon.
+          A complete digital ecosystem to simplify daily operations, save time
+          and help your salon grow – all connected in one place.
         </p>
       </div>
 
-      {/* Complete Closing Text — Paragraph 2 (Verbatim) */}
+      {/* Closing Card 2: Your Business, Your Platform */}
       <div className="rounded-3xl surface-light p-5 shadow-soft space-y-3">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl surface-dark text-sand">
             <Icon name="shieldCheck" className="h-5 w-5" />
           </div>
           <h3 className="text-base font-bold text-pitch">
-            Independence From Third-Party Platforms
+            Your Business, Your Platform
           </h3>
         </div>
         <p className="text-[16.5px] leading-relaxed text-pitch/85">
-          Instead of depending entirely on third-party platforms like Fresha,
-          Salonist and others, you&apos;ll have your own dedicated digital
-          infrastructure. You&apos;ll own and control your website, management
-          system, customer experience and business data, with the flexibility to
-          manage and grow your salon on your own terms.
+          Reduce dependency on third-party platforms like Fresha and Salonist.
+          Own and control your website, management system and customer
+          experience.
         </p>
       </div>
 
