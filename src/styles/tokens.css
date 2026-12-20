@@ -1,0 +1,100 @@
+/* =========================================================================
+   DESIGN TOKENS: Color Palette, Typography, Spacing, Radii, Elevation, Motion
+   Single source of truth for the ASH Digital Ecosystem Proposal Mini-App.
+   ========================================================================= */
+
+:root {
+  /* -----------------------------------------------------------------------
+     COLOR TOKENS (Pure Black Page + #EEE6DB Sand / #000000 Pitch Interchanging)
+     ----------------------------------------------------------------------- */
+  /* Semantic surface & ink tokens */
+  --color-page-bg: #000000;
+  --color-app-bg: #EEE6DB;
+  --color-surface-light: #F7F2EA;
+  --color-surface-dark: #000000;
+  --color-frame-border: #1A1A1A;
+
+  --color-ink: #000000;
+  --color-ink-muted: rgba(0, 0, 0, 0.72);
+  --color-ink-subtle: rgba(0, 0, 0, 0.52);
+
+  --color-on-dark: #EEE6DB;
+  --color-on-dark-muted: rgba(238, 230, 219, 0.78);
+
+  --color-border-light: rgba(0, 0, 0, 0.14);
+  --color-border-strong: rgba(0, 0, 0, 0.85);
+  --color-border-dark: rgba(238, 230, 219, 0.22);
+
+  /* WhatsApp Brand Action Tokens */
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1EBE5D;
+  --color-whatsapp-fg: #FFFFFF;
+
+  /* Dark obsidian sheen & architectural tile gradients */
+  --gradient-obsidian: linear-gradient(
+    135deg,
+    rgba(238, 230, 219, 0.14) 0%,
+    rgba(238, 230, 219, 0.04) 28%,
+    rgba(0, 0, 0, 0) 56%,
+    rgba(238, 230, 219, 0.07) 100%
+  );
+  --gradient-obsidian-sheen: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(238, 230, 219, 0.05) 38%,
+    rgba(238, 230, 219, 0.16) 50%,
+    rgba(238, 230, 219, 0.05) 62%,
+    transparent 80%
+  );
+  --gradient-hero-tile: linear-gradient(
+    180deg,
+    rgba(238, 230, 219, 0.12) 0%,
+    rgba(238, 230, 219, 0.03) 100%
+  );
+
+  /* -----------------------------------------------------------------------
+     TYPOGRAPHY TOKENS
+     ----------------------------------------------------------------------- */
+  --font-heading: 'Josefin Sans', system-ui, sans-serif;
+  --font-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+  --font-num: 'Space Grotesk', system-ui, sans-serif;
+  --font-arabic: 'Tajawal', 'Nunito Sans', sans-serif;
+
+  --tracking-heading: 0.06em;
+  --tracking-num: -0.02em;
+  --tracking-eyebrow: 0.22em;
+
+  /* -----------------------------------------------------------------------
+     LAYOUT & SHELL TOKENS (Covers 320px to 440px iPhone 16 Pro Max)
+     ----------------------------------------------------------------------- */
+  --app-max-width: 440px;
+  --shell-frame-margin: 1.5rem;
+  --shell-frame-border: 6px;
+
+  /* -----------------------------------------------------------------------
+     RADIUS TOKENS
+     ----------------------------------------------------------------------- */
+  --radius-chip: 6px;
+  --radius-btn: 8px;
+  --radius-tile: 10px;
+  --radius-shell: 42px;
+  --radius-shell-inner: 36px;
+
+  /* -----------------------------------------------------------------------
+     ELEVATION TOKENS
+     ----------------------------------------------------------------------- */
+  --shadow-soft: 0 8px 24px -12px rgba(0, 0, 0, 0.14);
+  --shadow-lifted: 0 18px 36px -14px rgba(0, 0, 0, 0.32);
+  --shadow-mockup: 0 0 0 1px rgba(238, 230, 219, 0.22), 0 32px 90px -16px rgba(238, 230, 219, 0.16);
+  --shadow-nav: 0 -8px 28px rgba(0, 0, 0, 0.10);
+  --shadow-dark-inset: inset 0 1px 0 rgba(238, 230, 219, 0.24), inset 0 -1px 0 rgba(238, 230, 219, 0.08);
+  --shadow-hero-tile: inset 0 1px 0 rgba(238, 230, 219, 0.18), 0 8px 18px -12px rgba(0, 0, 0, 0.7);
+
+  /* -----------------------------------------------------------------------
+     MOTION TOKENS
+     ----------------------------------------------------------------------- */
+  --duration-panel: 0.3s;
+  --ease-panel: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-sheen: 6.5s;
+  --ease-sheen: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}

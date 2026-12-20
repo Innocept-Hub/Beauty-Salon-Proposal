@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   BASE & TYPOGRAPHY TOKEN RULES
+   Placed in @layer base / @layer components so Tailwind utility classes
+   (such as .absolute) always preserve the exact cascade of the reference HTML.
+   ========================================================================= */
+@layer base {
+  html,
+  body {
+    background-color: var(--color-page-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  /* Josefin Sans Uppercase Token Rule for All Headings & Titles */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-heading);
+  }
+}
+
+@layer components {
+  .title-token {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-heading);
+  }
+
+  /* Optically centered uppercase badge pill (compensates Josefin Sans cap-height & trailing tracking) */
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding-top: 0.42rem;
+    padding-bottom: 0.28rem;
+    padding-left: 0.78rem;
+    padding-right: 0.72rem;
+    text-align: center;
+  }
+
+  /* Dedicated Numeric Font Token with Crisp Tabular Figures */
+  .num-token {
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--tracking-num);
+  }
+
+  /* =========================================================================
+     SURFACE INTERCHANGING HELPERS
+     ========================================================================= */
+  .surface-dark {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-surface-dark);
+    background-image: var(--gradient-obsidian);
+    color: var(--color-on-dark);
+    box-shadow: var(--shadow-dark-inset);
+  }
+
+  /* Animated Silk-Obsidian Sheen Sweep for Black Cards */
+  .surface-dark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--gradient-obsidian-sheen);
+    transform: translateX(-140%);
+    animation: obsidianSheen var(--duration-sheen) var(--ease-sheen) infinite;
+  }
+
+  /* Keep non-absolute card content cleanly above the subtle sheen layer */
+  .surface-dark > :not(.absolute) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .surface-light {
+    background-color: var(--color-surface-light);
+    color: var(--color-ink);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .surface-sand {
+    background-color: var(--color-app-bg);
+    color: var(--color-ink);
+    border: 1px solid var(--color-border-light);
+  }
+
+  /* Elevated Architectural Metric Tile inside Dark Hero Card */
+  .hero-stat-tile {
+    border-radius: var(--radius-tile);
+    background: var(--gradient-hero-tile);
+    border: 1px solid rgba(238, 230, 219, 0.16);
+    border-top-color: rgba(238, 230, 219, 0.34);
+    box-shadow: var(--shadow-hero-tile);
+  }
+
+  /* =========================================================================
+     MOBILE-FIRST APP SHELL & FRAMED DESKTOP MOCKUP
+     100% Full-Bleed on Smartphones (320px–440px); Framed Mockup on >= 480px
+     ========================================================================= */
+  .app-shell {
+    width: 100%;
+    max-width: var(--app-max-width);
+    min-height: 100dvh;
+    background-color: var(--color-app-bg);
+    color: var(--color-ink);
+  }
+
+  .app-bottom-nav {
+    width: 100%;
+    max-width: var(--app-max-width);
+    bottom: 0;
+    background-color: var(--color-app-bg);
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .app-header {
+    background-color: var(--color-app-bg);
+  }
+
+  @media (min-width: 480px) {
+    .app-shell {
+      margin-top: var(--shell-frame-margin);
+      margin-bottom: var(--shell-frame-margin);
+      min-height: calc(100dvh - 3rem);
+      border-radius: var(--radius-shell);
+      border: var(--shell-frame-border) solid var(--color-frame-border);
+      box-shadow: var(--shadow-mockup);
+    }
+
+    .app-header {
+      border-top-left-radius: var(--radius-shell-inner);
+      border-top-right-radius: var(--radius-shell-inner);
+    }
+
+    .app-bottom-nav {
+      bottom: var(--shell-frame-margin);
+      max-width: calc(var(--app-max-width) - 12px);
+      border-bottom-left-radius: var(--radius-shell-inner);
+      border-bottom-right-radius: var(--radius-shell-inner);
+    }
+
+    .mockup-notch {
+      display: flex;
+    }
+  }
+
+  .panel-active {
+    display: block;
+    animation: panelReveal var(--duration-panel) var(--ease-panel) forwards;
+  }
+
+  .pb-safe {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .bottom-nav-safe {
+    padding-bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* =========================================================================
+   KEYFRAMES, SCROLLBAR & REDUCED MOTION
+   ========================================================================= */
+@keyframes obsidianSheen {
+  0%,
+  15% {
+    transform: translateX(-140%);
+  }
+  50% {
+    transform: translateX(140%);
+  }
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-dark::after {
+    animation: none;
+    display: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
