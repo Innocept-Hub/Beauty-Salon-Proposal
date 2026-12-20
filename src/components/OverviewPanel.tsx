@@ -99,25 +99,25 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({ onNavigate }) => {
                 <button
                   type="button"
                   onClick={() => onNavigate(platform.tab)}
-                  className="hero-node-card group flex w-full items-center gap-3 px-3.5 py-3 text-left active:scale-[0.99]"
+                  className="hero-node-card group flex w-full items-center gap-3.5 px-3.5 py-3.5 text-left active:scale-[0.99]"
                 >
-                  <span className="hero-node-icon flex h-9 w-9 shrink-0 items-center justify-center">
-                    <Icon name={platform.icon} className="h-[18px] w-[18px]" />
+                  <span className="hero-node-icon flex h-10 w-10 shrink-0 items-center justify-center">
+                    <Icon name={platform.icon} className="h-5 w-5" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-1.5">
-                      <span className="num-token text-[10px] font-bold text-sand/75">
+                    <span className="flex items-center gap-2">
+                      <span className="num-token text-[11px] font-bold text-sand">
                         {platform.num}
                       </span>
-                      <span className="hero-node-tag title-token inline-flex items-center px-1.5 pt-[3px] pb-[2px] text-[9px] font-bold leading-none">
+                      <span className="hero-node-tag title-token inline-flex items-center px-2 pt-[4px] pb-[2.5px] text-[10px] font-bold leading-none">
                         {platform.tag}
                       </span>
                     </span>
-                    <span className="mt-1 block text-[13.5px] min-[375px]:text-[14.5px] font-bold leading-snug text-sand">
+                    <span className="mt-1.5 block text-[15.5px] min-[375px]:text-[16.5px] font-bold leading-snug text-sand">
                       {platform.title}
                     </span>
                   </span>
-                  <span className="shrink-0 text-sm font-semibold text-sand/80 transition-transform group-hover:translate-x-0.5">
+                  <span className="shrink-0 text-base font-semibold text-sand transition-transform group-hover:translate-x-0.5">
                     →
                   </span>
                 </button>
@@ -126,45 +126,45 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({ onNavigate }) => {
             ))}
           </div>
 
-          {/* At-a-glance Ecosystem Metrics (Elevated Architectural Tiles) */}
+          {/* At-a-glance Ecosystem Metrics (High-Contrast Light Cards inside Dark Hero) */}
           <div className="mt-5 grid grid-cols-3 gap-2.5 border-t border-sand/15 pt-4 text-center">
             <div className="hero-stat-tile flex flex-col items-center justify-center px-2 py-3.5">
-              <p className="num-token text-2xl min-[375px]:text-[26px] font-bold leading-none text-sand">
+              <p className="num-token text-2xl min-[375px]:text-[28px] font-bold leading-none text-pitch">
                 3
               </p>
               <span
-                className="my-2 h-[1px] w-6 bg-sand/30"
+                className="hero-stat-divider my-2 h-[1px] w-6"
                 aria-hidden="true"
               />
-              <p className="title-token text-[9px] min-[375px]:text-[9.5px] font-semibold leading-[1.35] text-sand/85">
+              <p className="title-token text-[9.5px] min-[375px]:text-[10.5px] font-bold leading-[1.35] text-pitch">
                 Connected
                 <br />
                 Platforms
               </p>
             </div>
             <div className="hero-stat-tile flex flex-col items-center justify-center px-2 py-3.5">
-              <p className="num-token text-2xl min-[375px]:text-[26px] font-bold leading-none text-sand">
+              <p className="num-token text-2xl min-[375px]:text-[28px] font-bold leading-none text-pitch">
                 {TOTAL_FEATURE_COUNT}
               </p>
               <span
-                className="my-2 h-[1px] w-6 bg-sand/30"
+                className="hero-stat-divider my-2 h-[1px] w-6"
                 aria-hidden="true"
               />
-              <p className="title-token text-[9px] min-[375px]:text-[9.5px] font-semibold leading-[1.35] text-sand/85">
+              <p className="title-token text-[9.5px] min-[375px]:text-[10.5px] font-bold leading-[1.35] text-pitch">
                 Dedicated
                 <br />
                 Features
               </p>
             </div>
             <div className="hero-stat-tile flex flex-col items-center justify-center px-2 py-3.5">
-              <p className="num-token text-2xl min-[375px]:text-[26px] font-bold leading-none text-sand">
+              <p className="num-token text-2xl min-[375px]:text-[28px] font-bold leading-none text-pitch">
                 100%
               </p>
               <span
-                className="my-2 h-[1px] w-6 bg-sand/30"
+                className="hero-stat-divider my-2 h-[1px] w-6"
                 aria-hidden="true"
               />
-              <p className="title-token text-[9px] min-[375px]:text-[9.5px] font-semibold leading-[1.35] text-sand/85">
+              <p className="title-token text-[9.5px] min-[375px]:text-[10.5px] font-bold leading-[1.35] text-pitch">
                 Your
                 <br />
                 Ownership
